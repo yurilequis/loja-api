@@ -1,0 +1,84 @@
+# .github/workflows/ci.yml
+#
+# CI (Continuous Integration) — roda a cada push e pull request
+#
+# O que é CI?
+#   Toda vez que você faz push no GitHub, este workflow roda automaticamente:
+#   1. Instala as dependências
+#   2. Roda as migrations do banco de testes
+#   3. Executa todos os testes
+#   4. Gera relatório de cobertura
+#   5. Falha o build se a cobertura for menor que 70%
+#
+# Isso garante que código com testes quebrados não seja mesclado.
+
+name: CI — Testes e Cobertura
+
+# Quando este workflow roda:
+on:
+  push:
+    branches: [main, develop]    # A cada push em main ou develop
+  pull_request:
+    branches: [main]              # A cada PR para main
+
+jobs:
+  test:
+    name: Rodar Testes
+    runs-on: ubuntu-latest        # Usa uma máquina virtual Ubuntu gratuita do GitHub
+
+    steps:
+      # 1. Faz o checkout do código
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      # 2. Instala o Node.js 20
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'            # Cacheia node_modules para builds mais rápidos
+
+      # 3. Instala as dependências
+      - name: Instalar dependências
+        run: npm ci               # "ci" é mais rigoroso que "install" — usa package-lock.json
+
+      # 4. Gera o Prisma Client
+      - name: Gerar Prisma Client
+        run: npx prisma generate
+
+      # 5. Cria as variáveis de ambiente para o CI
+      #    Usamos secrets do GitHub para o JWT_SECRET (configurar em Settings > Secrets)
+      - name: Criar arquivo .env de teste
+        run: |
+          echo "DATABASE_URL=file:./prisma/dev.db" >> .env
+          echo "TEST_DATABASE_URL=file:./prisma/test.db" >> .env
+          echo "JWT_SECRET=${{ secrets.JWT_SECRET || 'ci-test-secret-key-12345' }}" >> .env
+          echo "JWT_EXPIRES_IN=1h" >> .env
+          echo "NODE_ENV=test" >> .env
+
+      # 6. Roda as migrations no banco de testes
+      - name: Aplicar migrations
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: file:./prisma/test.db
+
+      # 7. Roda os testes com cobertura
+      - name: Rodar testes com cobertura
+        run: npm run test:coverage
+
+      # 8. Faz upload do relatório de cobertura como artefato
+      #    Você pode baixar em: GitHub > Actions > Build > Artifacts
+      - name: Upload relatório de cobertura
+        uses: actions/upload-artifact@v4
+        if: always()              # Faz upload mesmo se os testes falharem
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 30
+
+      # 9. Exibe o resumo da cobertura no GitHub (opcional, mas bonito)
+      - name: Comentar cobertura no PR
+        uses: davelosert/vitest-coverage-report-action@v2
+        if: github.event_name == 'pull_request'
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}

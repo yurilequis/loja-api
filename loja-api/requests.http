@@ -1,0 +1,354 @@
+### ============================================================
+### LOJA VIRTUAL API — Exemplos de Requisições
+### ============================================================
+### Como usar este arquivo:
+###   - VS Code: instale a extensão "REST Client" (Huachao Mao)
+###   - IntelliJ/WebStorm: suporte nativo a arquivos .http
+###   - Ou use como referência para o Postman/Insomnia
+###
+### Variáveis: defina @token após fazer login (copie da resposta)
+### ============================================================
+
+@baseUrl = http://localhost:3000
+@token = SEU_TOKEN_AQUI
+@adminToken = TOKEN_DO_ADMIN_AQUI
+
+# ============================================================
+# HEALTH CHECK
+# ============================================================
+
+### Verifica se a API está funcionando
+GET {{baseUrl}}/health
+
+
+# ============================================================
+# AUTENTICAÇÃO
+# ============================================================
+
+### 1. Registrar novo usuário
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "email": "joao@email.com",
+  "password": "123456"
+}
+
+###
+
+### 2. Login (copie o token da resposta e cole em @token acima)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "joao@email.com",
+  "password": "123456"
+}
+
+###
+
+### 3. Login como ADMIN (após rodar npm run db:seed)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@loja.com",
+  "password": "admin123"
+}
+
+###
+
+### 4. Ver perfil do usuário logado
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+###
+
+### 5. Tentar acessar rota protegida sem token (deve retornar 401)
+GET {{baseUrl}}/auth/me
+
+
+# ============================================================
+# CATEGORIAS
+# ============================================================
+
+### 6. Listar categorias (público, sem token)
+GET {{baseUrl}}/categories
+
+###
+
+### 7. Listar com paginação
+GET {{baseUrl}}/categories?page=1&limit=5
+
+###
+
+### 8. Buscar por nome
+GET {{baseUrl}}/categories?search=Eletro
+
+###
+
+### 9. Buscar categoria por ID (substitua o ID)
+GET {{baseUrl}}/categories/CATEGORIA_ID_AQUI
+
+###
+
+### 10. Criar categoria (ADMIN)
+POST {{baseUrl}}/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Eletrônicos",
+  "description": "Smartphones, notebooks e acessórios"
+}
+
+###
+
+### 11. Atualizar categoria (ADMIN)
+PATCH {{baseUrl}}/categories/CATEGORIA_ID_AQUI
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "description": "Nova descrição da categoria"
+}
+
+###
+
+### 12. Deletar categoria - soft delete (ADMIN)
+DELETE {{baseUrl}}/categories/CATEGORIA_ID_AQUI
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 13. Tentar criar categoria sem ser admin (deve retornar 403)
+POST {{baseUrl}}/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Tentativa de usuário normal"
+}
+
+
+# ============================================================
+# PRODUTOS
+# ============================================================
+
+### 14. Listar produtos (público)
+GET {{baseUrl}}/products
+
+###
+
+### 15. Listar com filtros
+GET {{baseUrl}}/products?search=iPhone&minPrice=1000&maxPrice=10000
+
+###
+
+### 16. Filtrar por categoria
+GET {{baseUrl}}/products?categoryId=CATEGORIA_ID_AQUI
+
+###
+
+### 17. Buscar produto por ID
+GET {{baseUrl}}/products/PRODUTO_ID_AQUI
+
+###
+
+### 18. Criar produto (ADMIN) — use o ID de uma categoria existente
+POST {{baseUrl}}/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "iPhone 15 Pro",
+  "description": "Apple iPhone 15 Pro 256GB Titânio",
+  "price": 8999.99,
+  "stock": 15,
+  "categoryId": "CATEGORIA_ID_AQUI"
+}
+
+###
+
+### 19. Atualizar estoque do produto (ADMIN)
+PATCH {{baseUrl}}/products/PRODUTO_ID_AQUI
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "stock": 20,
+  "price": 8499.99
+}
+
+###
+
+### 20. Deletar produto - soft delete (ADMIN)
+DELETE {{baseUrl}}/products/PRODUTO_ID_AQUI
+Authorization: Bearer {{adminToken}}
+
+
+# ============================================================
+# PEDIDOS
+# ============================================================
+
+### 21. Criar pedido — use IDs de produtos com estoque disponível
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productId": "PRODUTO_ID_1",
+      "quantity": 2
+    },
+    {
+      "productId": "PRODUTO_ID_2",
+      "quantity": 1
+    }
+  ]
+}
+
+###
+
+### 22. Listar meus pedidos (USER vê só os próprios)
+GET {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+
+###
+
+### 23. Listar com filtro de status
+GET {{baseUrl}}/orders?status=PENDING
+Authorization: Bearer {{token}}
+
+###
+
+### 24. Listar TODOS os pedidos (ADMIN)
+GET {{baseUrl}}/orders
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 25. Buscar pedido por ID
+GET {{baseUrl}}/orders/PEDIDO_ID_AQUI
+Authorization: Bearer {{token}}
+
+###
+
+### 26. Tentar ver pedido de outro usuário (deve retornar 403)
+GET {{baseUrl}}/orders/PEDIDO_DE_OUTRO_USUARIO
+Authorization: Bearer {{token}}
+
+###
+
+### 27. Atualizar status do pedido (ADMIN)
+PATCH {{baseUrl}}/orders/PEDIDO_ID_AQUI/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "PAID"
+}
+
+###
+
+### 28. Cancelar pedido PENDING (dono do pedido)
+DELETE {{baseUrl}}/orders/PEDIDO_ID_AQUI
+Authorization: Bearer {{token}}
+
+###
+
+### 29. Tentar cancelar pedido de outro usuário (deve retornar 403)
+DELETE {{baseUrl}}/orders/PEDIDO_DE_OUTRO_USUARIO
+Authorization: Bearer {{token}}
+
+###
+
+### 30. USER tentar atualizar status (deve retornar 403)
+PATCH {{baseUrl}}/orders/PEDIDO_ID_AQUI/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "PAID"
+}
+
+
+# ============================================================
+# USUÁRIOS (gestão pelo ADMIN)
+# ============================================================
+
+### 31. Listar todos os usuários (ADMIN)
+GET {{baseUrl}}/users
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 32. Buscar usuário por ID (dono ou ADMIN)
+GET {{baseUrl}}/users/USER_ID_AQUI
+Authorization: Bearer {{token}}
+
+###
+
+### 33. Atualizar meu próprio perfil
+PATCH {{baseUrl}}/users/MEU_USER_ID
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "João da Silva Santos"
+}
+
+###
+
+### 34. ADMIN promover usuário
+PATCH {{baseUrl}}/users/USER_ID_AQUI
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "role": "ADMIN"
+}
+
+###
+
+### 35. Deletar usuário (ADMIN)
+DELETE {{baseUrl}}/users/USER_ID_AQUI
+Authorization: Bearer {{adminToken}}
+
+
+# ============================================================
+# EXEMPLOS DE ERROS (para entender os status codes)
+# ============================================================
+
+### 36. Dados inválidos → 422
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "email-invalido",
+  "password": "123"
+}
+
+###
+
+### 37. Rota inexistente → 404
+GET {{baseUrl}}/rota-que-nao-existe
+
+###
+
+### 38. Estoque insuficiente → 422
+POST {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productId": "PRODUTO_ID_AQUI",
+      "quantity": 99999
+    }
+  ]
+}

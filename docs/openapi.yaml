@@ -1,0 +1,655 @@
+openapi: 3.0.3
+info:
+  title: Loja Virtual API
+  description: |
+    API REST completa para gerenciamento de uma loja virtual.
+    
+    ## Autenticação
+    Use o endpoint `/auth/login` para obter um token JWT.
+    Em seguida, inclua o token no header: `Authorization: Bearer <token>`
+    
+    ## Papéis (Roles)
+    - **USER**: Pode fazer pedidos e gerenciar o próprio perfil
+    - **ADMIN**: Acesso total — gerencia categorias, produtos e visualiza todos os pedidos
+  version: 1.0.0
+  contact:
+    name: Loja Virtual API
+    
+servers:
+  - url: http://localhost:3000
+    description: Servidor de desenvolvimento
+
+tags:
+  - name: Auth
+    description: Registro, login e informações do usuário
+  - name: Users
+    description: Gerenciamento de usuários (ADMIN)
+  - name: Categories
+    description: CRUD de categorias
+  - name: Products
+    description: CRUD de produtos
+  - name: Orders
+    description: Criação e gerenciamento de pedidos
+
+# ─────────────────────────────────────────────
+# SECURITY SCHEME
+# ─────────────────────────────────────────────
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          
+    ValidationError:
+      type: object
+      properties:
+        error:
+          type: string
+        details:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+              
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+          
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          example: clxyz123456789abcdefghijk
+        name:
+          type: string
+          example: João Silva
+        email:
+          type: string
+          example: joao@email.com
+        role:
+          type: string
+          enum: [USER, ADMIN]
+        createdAt:
+          type: string
+          format: date-time
+          
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          example: Eletrônicos
+        description:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+          
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          example: Notebook Dell Inspiron
+        description:
+          type: string
+          nullable: true
+        price:
+          type: number
+          example: 3999.99
+        stock:
+          type: integer
+          example: 10
+        categoryId:
+          type: string
+        category:
+          $ref: '#/components/schemas/Category'
+          
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, PAID, SHIPPED, DELIVERED, CANCELLED]
+        total:
+          type: number
+          example: 799.98
+        userId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+        createdAt:
+          type: string
+          format: date-time
+          
+    OrderItem:
+      type: object
+      properties:
+        id:
+          type: string
+        productId:
+          type: string
+        quantity:
+          type: integer
+        unitPrice:
+          type: number
+        product:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+
+# ─────────────────────────────────────────────
+# PATHS
+# ─────────────────────────────────────────────
+paths:
+  /health:
+    get:
+      summary: Health check
+      tags: [Auth]
+      responses:
+        '200':
+          description: API funcionando
+          content:
+            application/json:
+              example:
+                status: ok
+                timestamp: "2024-01-01T00:00:00.000Z"
+
+  /auth/register:
+    post:
+      summary: Registrar novo usuário
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  example: João Silva
+                email:
+                  type: string
+                  format: email
+                  example: joao@email.com
+                password:
+                  type: string
+                  minLength: 6
+                  example: "123456"
+      responses:
+        '201':
+          description: Usuário criado com sucesso
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+                  token:
+                    type: string
+        '409':
+          description: Email já cadastrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Dados inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationError'
+
+  /auth/login:
+    post:
+      summary: Fazer login
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: joao@email.com
+                password:
+                  type: string
+                  example: "123456"
+      responses:
+        '200':
+          description: Login bem-sucedido
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+                  token:
+                    type: string
+                    description: JWT para usar nas próximas requisições
+        '401':
+          description: Credenciais inválidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/me:
+    get:
+      summary: Retorna dados do usuário autenticado
+      tags: [Auth]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Dados do usuário
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: Token inválido ou ausente
+
+  /categories:
+    get:
+      summary: Lista categorias (público)
+      tags: [Categories]
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Busca por nome da categoria
+      responses:
+        '200':
+          description: Lista de categorias com paginação
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+    post:
+      summary: Cria categoria (ADMIN)
+      tags: [Categories]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                  example: Eletrônicos
+                description:
+                  type: string
+                  example: Smartphones, notebooks e acessórios
+      responses:
+        '201':
+          description: Categoria criada
+        '403':
+          description: Acesso negado (não é ADMIN)
+          
+  /categories/{id}:
+    get:
+      summary: Busca categoria por ID (público)
+      tags: [Categories]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Categoria com seus produtos
+        '404':
+          description: Categoria não encontrada
+    patch:
+      summary: Atualiza categoria (ADMIN)
+      tags: [Categories]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+      responses:
+        '200':
+          description: Categoria atualizada
+        '404':
+          description: Não encontrada
+    delete:
+      summary: Soft delete de categoria (ADMIN)
+      tags: [Categories]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Categoria deletada (soft delete)
+          
+  /products:
+    get:
+      summary: Lista produtos com filtros (público)
+      tags: [Products]
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: categoryId
+          schema:
+            type: string
+        - in: query
+          name: minPrice
+          schema:
+            type: number
+        - in: query
+          name: maxPrice
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Lista de produtos com paginação
+    post:
+      summary: Cria produto (ADMIN)
+      tags: [Products]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, price, categoryId]
+              properties:
+                name:
+                  type: string
+                  example: iPhone 15 Pro
+                description:
+                  type: string
+                price:
+                  type: number
+                  example: 8999.99
+                stock:
+                  type: integer
+                  default: 0
+                categoryId:
+                  type: string
+      responses:
+        '201':
+          description: Produto criado
+        '404':
+          description: Categoria não encontrada
+          
+  /products/{id}:
+    get:
+      summary: Busca produto por ID
+      tags: [Products]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Produto com categoria
+        '404':
+          description: Não encontrado
+    patch:
+      summary: Atualiza produto (ADMIN)
+      tags: [Products]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                price:
+                  type: number
+                stock:
+                  type: integer
+      responses:
+        '200':
+          description: Produto atualizado
+    delete:
+      summary: Soft delete de produto (ADMIN)
+      tags: [Products]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Deletado (soft delete)
+
+  /orders:
+    get:
+      summary: Lista pedidos (USER vê os próprios, ADMIN vê todos)
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [PENDING, PAID, SHIPPED, DELIVERED, CANCELLED]
+      responses:
+        '200':
+          description: Lista de pedidos
+    post:
+      summary: Cria pedido
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [productId, quantity]
+                    properties:
+                      productId:
+                        type: string
+                      quantity:
+                        type: integer
+                        minimum: 1
+            example:
+              items:
+                - productId: clxyz123456789abcdefghijk
+                  quantity: 2
+      responses:
+        '201':
+          description: Pedido criado
+        '422':
+          description: Estoque insuficiente ou dados inválidos
+          
+  /orders/{id}:
+    get:
+      summary: Busca pedido por ID (dono ou ADMIN)
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Pedido com itens
+        '403':
+          description: Não é dono do pedido
+        '404':
+          description: Não encontrado
+    delete:
+      summary: Cancela pedido (dono, se PENDING)
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Pedido cancelado
+        '403':
+          description: Não é dono
+        '422':
+          description: Pedido não está em status PENDING
+          
+  /orders/{id}/status:
+    patch:
+      summary: Atualiza status do pedido (ADMIN)
+      tags: [Orders]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [PENDING, PAID, SHIPPED, DELIVERED, CANCELLED]
+      responses:
+        '200':
+          description: Status atualizado
+        '403':
+          description: Apenas ADMIN

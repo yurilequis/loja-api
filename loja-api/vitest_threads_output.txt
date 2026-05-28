@@ -1,0 +1,1365 @@
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mc:/Users/yurir/Desktop/loja-api/loja-api[39m
+
+[90mstdout[2m | tests/unit/schemas.test.ts[2m > [22m[2mregisterSchema[2m > [22m[2mdeve rejeitar nome muito curto
+[22m[39mprisma:error 
+Invalid `prisma.user.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:44:21
+
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+  43 await prisma.category.deleteMany()
+→ 44 await prisma.user.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+ [31m❯[39m tests/unit/schemas.test.ts [2m([22m[2m14 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[90m 164[2mms[22m[39m
+[31m   [31m×[31m registerSchema[2m > [22mdeve rejeitar nome muito curto[90m 18[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.user.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:44:21
+
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+  43 await prisma.category.deleteMany()
+→ 44 await prisma.user.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mPOST /auth/register[2m > [22m[2mdeve registrar um novo usuário com sucesso
+[22m[39mprisma:error 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mGET /products[2m > [22m[2mdeve listar produtos (rota pública)
+[22m[39mprisma:error 
+Invalid `prisma.order.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:41:22
+
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40   await prisma.orderItem.deleteMany()
+→ 41   await prisma.order.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mGET /categories[2m > [22m[2mdeve listar categorias (rota pública)
+[22m[39mprisma:error 
+Invalid `prisma.order.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:41:22
+
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40   await prisma.orderItem.deleteMany()
+→ 41   await prisma.order.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/users.test.ts[2m > [22m[2mGET /users[2m > [22m[2mADMIN lista todos os usuários
+[22m[39mprisma:error 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mPOST /auth/register[2m > [22m[2mdeve falhar ao registrar com email duplicado
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mGET /products[2m > [22m[2mdeve filtrar por categoria
+[22m[39mprisma:error 
+Invalid `prisma.product.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:42:24
+
+  39 // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+→ 42 await prisma.product.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mGET /categories[2m > [22m[2mdeve paginar resultados
+[22m[39mprisma:error 
+Invalid `prisma.order.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:41:22
+
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40   await prisma.orderItem.deleteMany()
+→ 41   await prisma.order.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/users.test.ts[2m > [22m[2mGET /users[2m > [22m[2mUSER não pode listar todos (403)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mGET /categories[2m > [22m[2mdeve filtrar por busca (case-sensitive no SQLite)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/users.test.ts[2m > [22m[2mGET /users/:id[2m > [22m[2musuário vê o próprio perfil
+[22m[39mprisma:error 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mPOST /categories[2m > [22m[2mdeve criar categoria (ADMIN)
+[22m[39mprisma:error 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mPOST /categories[2m > [22m[2mdeve recusar criação por USER normal (403)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mPOST /categories[2m > [22m[2mdeve recusar sem autenticação (401)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mPOST /categories[2m > [22m[2mdeve recusar nome duplicado (409)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/categories.test.ts[2m > [22m[2mDELETE /categories/:id (soft delete)[2m > [22m[2mdeve fazer soft delete e não aparecer na listagem
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+ [31m❯[39m tests/integration/categories.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m8 failed[39m[2m)[22m[90m 65[2mms[22m[39m
+[31m   [31m×[31m GET /categories[2m > [22mdeve listar categorias (rota pública)[90m 19[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.order.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:41:22
+
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40   await prisma.orderItem.deleteMany()
+→ 41   await prisma.order.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /categories[2m > [22mdeve paginar resultados[90m 5[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.order.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:41:22
+
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40   await prisma.orderItem.deleteMany()
+→ 41   await prisma.order.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /categories[2m > [22mdeve filtrar por busca (case-sensitive no SQLite)[90m 4[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /categories[2m > [22mdeve criar categoria (ADMIN)[90m 8[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /categories[2m > [22mdeve recusar criação por USER normal (403)[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /categories[2m > [22mdeve recusar sem autenticação (401)[90m 4[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /categories[2m > [22mdeve recusar nome duplicado (409)[90m 5[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m DELETE /categories/:id (soft delete)[2m > [22mdeve fazer soft delete e não aparecer na listagem[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mPOST /auth/register[2m > [22m[2mdeve falhar com email inválido
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mPOST /auth/login[2m > [22m[2mdeve fazer login com credenciais corretas
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mPOST /auth/login[2m > [22m[2mdeve falhar com senha incorreta
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mPOST /auth/login[2m > [22m[2mdeve falhar com email não cadastrado
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mGET /auth/me[2m > [22m[2mdeve retornar dados do usuário autenticado
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mGET /auth/me[2m > [22m[2mdeve retornar 401 sem token
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/auth.test.ts[2m > [22m[2mGET /auth/me[2m > [22m[2mdeve retornar 401 com token inválido
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+ [31m❯[39m tests/integration/auth.test.ts [2m([22m[2m10 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[90m 113[2mms[22m[39m
+[31m   [31m×[31m POST /auth/register[2m > [22mdeve registrar um novo usuário com sucesso[90m 22[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /auth/register[2m > [22mdeve falhar ao registrar com email duplicado[90m 4[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /auth/register[2m > [22mdeve falhar com email inválido[90m 4[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /auth/login[2m > [22mdeve fazer login com credenciais corretas[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /auth/login[2m > [22mdeve falhar com senha incorreta[90m 4[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /auth/login[2m > [22mdeve falhar com email não cadastrado[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /auth/me[2m > [22mdeve retornar dados do usuário autenticado[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /auth/me[2m > [22mdeve retornar 401 sem token[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /auth/me[2m > [22mdeve retornar 401 com token inválido[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90mstdout[2m | tests/unit/auth.test.ts[2m > [22m[2mverifyPassword[2m > [22m[2mdeve retornar false para senha incorreta
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/unit/auth.test.ts[2m > [22m[2mverifyPassword[2m > [22m[2mdeve retornar false para senha vazia
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/unit/auth.test.ts[2m > [22m[2msignToken[2m > [22m[2mdeve retornar uma string no formato JWT (3 partes separadas por ponto)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/unit/auth.test.ts[2m > [22m[2msignToken[2m > [22m[2mdeve incluir os dados do payload no token
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/unit/auth.test.ts[2m > [22m[2mverifyToken[2m > [22m[2mdeve decodificar um token válido corretamente
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/unit/auth.test.ts[2m > [22m[2mverifyToken[2m > [22m[2mdeve lançar erro para token inválido
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/unit/auth.test.ts[2m > [22m[2mverifyToken[2m > [22m[2mdeve lançar erro para token adulterado
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+ [31m❯[39m tests/unit/auth.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m7 failed[39m[2m)[22m[33m 594[2mms[22m[39m
+[31m   [31m×[31m verifyPassword[2m > [22mdeve retornar false para senha incorreta[90m 13[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m verifyPassword[2m > [22mdeve retornar false para senha vazia[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m signToken[2m > [22mdeve retornar uma string no formato JWT (3 partes separadas por ponto)[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m signToken[2m > [22mdeve incluir os dados do payload no token[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m verifyToken[2m > [22mdeve decodificar um token válido corretamente[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m verifyToken[2m > [22mdeve lançar erro para token inválido[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m verifyToken[2m > [22mdeve lançar erro para token adulterado[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mPOST /orders[2m > [22m[2mdeve criar pedido e descontar estoque
+[22m[39mprisma:error 
+Invalid `prisma.user.create()` invocation in
+c:\Users\yurir\Desktop\loja-api\loja-api\src\routes\auth.ts:50:34
+
+  47 const hashedPassword = await hashPassword(password)
+  48 
+  49 // 4. CRIAR o usuário no banco
+→ 50 const user = await prisma.user.create(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mGET /products[2m > [22m[2mdeve filtrar por faixa de preço
+[22m[39mprisma:error 
+Invalid `prisma.user.create()` invocation in
+c:\Users\yurir\Desktop\loja-api\loja-api\src\routes\auth.ts:50:34
+
+  47 const hashedPassword = await hashPassword(password)
+  48 
+  49 // 4. CRIAR o usuário no banco
+→ 50 const user = await prisma.user.create(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+ [31m❯[39m tests/integration/users.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 1295[2mms[22m[39m
+[31m   [31m×[31m GET /users[2m > [22mADMIN lista todos os usuários[90m 19[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /users[2m > [22mUSER não pode listar todos (403)[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /users/:id[2m > [22musuário vê o próprio perfil[90m 6[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mGET /products/:id[2m > [22m[2mdeve retornar produto com categoria
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mGET /products/:id[2m > [22m[2mdeve retornar 404 para produto inexistente
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mPOST /products[2m > [22m[2mdeve criar produto (ADMIN)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mPOST /products[2m > [22m[2mdeve recusar preço negativo (422)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mPOST /products[2m > [22m[2mdeve recusar USER (403)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mPOST /products[2m > [22m[2mdeve retornar erro para categoria inexistente
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mPATCH /products/:id[2m > [22m[2mdeve atualizar produto (ADMIN)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/products.test.ts[2m > [22m[2mDELETE /products/:id (soft delete)[2m > [22m[2mdeve fazer soft delete do produto
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+ [31m❯[39m tests/integration/products.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m11 failed[39m[2m)[22m[33m 10087[2mms[22m[39m
+[31m   [31m×[31m GET /products[2m > [22mdeve listar produtos (rota pública)[90m 17[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.order.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:41:22
+
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40   await prisma.orderItem.deleteMany()
+→ 41   await prisma.order.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /products[2m > [22mdeve filtrar por categoria[90m 6[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.product.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:42:24
+
+  39 // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+→ 42 await prisma.product.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /products[2m > [22mdeve filtrar por faixa de preço[33m 10026[2mms[22m[31m[39m
+[31m     → Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".[39m
+[31m   [31m×[31m GET /products/:id[2m > [22mdeve retornar produto com categoria[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /products/:id[2m > [22mdeve retornar 404 para produto inexistente[90m 1[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /products[2m > [22mdeve criar produto (ADMIN)[90m 1[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /products[2m > [22mdeve recusar preço negativo (422)[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /products[2m > [22mdeve recusar USER (403)[90m 1[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m POST /products[2m > [22mdeve retornar erro para categoria inexistente[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m PATCH /products/:id[2m > [22mdeve atualizar produto (ADMIN)[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m DELETE /products/:id (soft delete)[2m > [22mdeve fazer soft delete do produto[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mPOST /orders[2m > [22m[2mdeve rejeitar pedido com estoque insuficiente
+[22m[39mprisma:error 
+Invalid `prisma.product.create()` invocation in
+c:\Users\yurir\Desktop\loja-api\loja-api\src\routes\products.ts:127:42
+
+  124   return
+  125 }
+  126 
+→ 127 const product = await prisma.product.create(
+SQLITE_BUSY: cannot commit transaction - SQL statements in progress
+
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mPOST /orders[2m > [22m[2mdeve rejeitar pedido sem autenticação
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mGET /orders — controle de propriedade[2m > [22m[2musuário deve ver apenas os próprios pedidos
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mGET /orders — controle de propriedade[2m > [22m[2mADMIN deve ver todos os pedidos
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mDELETE /orders/:id — ownership[2m > [22m[2musuário NÃO pode cancelar pedido de outro usuário (403)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mDELETE /orders/:id — ownership[2m > [22m[2mdono pode cancelar pedido PENDING
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mPATCH /orders/:id/status — ADMIN only[2m > [22m[2mUSER não pode alterar status (403)
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+[90mstdout[2m | tests/integration/orders.test.ts[2m > [22m[2mPATCH /orders/:id/status — ADMIN only[2m > [22m[2mADMIN pode atualizar status
+[22m[39mprisma:error 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })
+
+ [31m❯[39m tests/integration/orders.test.ts [2m([22m[2m9 tests[22m[2m | [22m[31m9 failed[39m[2m)[22m[33m 20054[2mms[22m[39m
+[31m   [31m×[31m POST /orders[2m > [22mdeve criar pedido e descontar estoque[33m 10016[2mms[22m[31m[39m
+[31m     → Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".[39m
+[31m   [31m×[31m POST /orders[2m > [22mdeve rejeitar pedido com estoque insuficiente[33m 10004[2mms[22m[31m[39m
+[31m     → Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".[39m
+[31m   [31m×[31m POST /orders[2m > [22mdeve rejeitar pedido sem autenticação[90m 4[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /orders — controle de propriedade[2m > [22musuário deve ver apenas os próprios pedidos[90m 1[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m GET /orders — controle de propriedade[2m > [22mADMIN deve ver todos os pedidos[90m 1[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m DELETE /orders/:id — ownership[2m > [22musuário NÃO pode cancelar pedido de outro usuário (403)[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m DELETE /orders/:id — ownership[2m > [22mdono pode cancelar pedido PENDING[90m 3[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m PATCH /orders/:id/status — ADMIN only[2m > [22mUSER não pode alterar status (403)[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[31m   [31m×[31m PATCH /orders/:id/status — ADMIN only[2m > [22mADMIN pode atualizar status[90m 2[2mms[22m[31m[39m
+[31m     → 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 48 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/auth.test.ts[2m > [22mverifyPassword[2m > [22mdeve retornar false para senha incorreta
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/auth.test.ts[2m > [22mverifyPassword[2m > [22mdeve retornar false para senha vazia
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/auth.test.ts[2m > [22msignToken[2m > [22mdeve retornar uma string no formato JWT (3 partes separadas por ponto)
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/auth.test.ts[2m > [22msignToken[2m > [22mdeve incluir os dados do payload no token
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/auth.test.ts[2m > [22mverifyToken[2m > [22mdeve decodificar um token válido corretamente
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/auth.test.ts[2m > [22mverifyToken[2m > [22mdeve lançar erro para token inválido
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/auth.test.ts[2m > [22mverifyToken[2m > [22mdeve lançar erro para token adulterado
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mPOST /auth/register[2m > [22mdeve falhar ao registrar com email duplicado
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mPOST /auth/register[2m > [22mdeve falhar com email inválido
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mPOST /auth/login[2m > [22mdeve fazer login com credenciais corretas
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mPOST /auth/login[2m > [22mdeve falhar com senha incorreta
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mPOST /auth/login[2m > [22mdeve falhar com email não cadastrado
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mGET /auth/me[2m > [22mdeve retornar dados do usuário autenticado
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mGET /auth/me[2m > [22mdeve retornar 401 sem token
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mGET /auth/me[2m > [22mdeve retornar 401 com token inválido
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mGET /categories[2m > [22mdeve filtrar por busca (case-sensitive no SQLite)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mPOST /categories[2m > [22mdeve recusar criação por USER normal (403)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mPOST /categories[2m > [22mdeve recusar sem autenticação (401)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mPOST /categories[2m > [22mdeve recusar nome duplicado (409)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mDELETE /categories/:id (soft delete)[2m > [22mdeve fazer soft delete e não aparecer na listagem
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mPOST /orders[2m > [22mdeve rejeitar pedido sem autenticação
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mGET /orders — controle de propriedade[2m > [22musuário deve ver apenas os próprios pedidos
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mGET /orders — controle de propriedade[2m > [22mADMIN deve ver todos os pedidos
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mDELETE /orders/:id — ownership[2m > [22musuário NÃO pode cancelar pedido de outro usuário (403)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mDELETE /orders/:id — ownership[2m > [22mdono pode cancelar pedido PENDING
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mPATCH /orders/:id/status — ADMIN only[2m > [22mUSER não pode alterar status (403)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mPATCH /orders/:id/status — ADMIN only[2m > [22mADMIN pode atualizar status
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mGET /products/:id[2m > [22mdeve retornar produto com categoria
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mGET /products/:id[2m > [22mdeve retornar 404 para produto inexistente
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mPOST /products[2m > [22mdeve criar produto (ADMIN)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mPOST /products[2m > [22mdeve recusar preço negativo (422)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mPOST /products[2m > [22mdeve recusar USER (403)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mPOST /products[2m > [22mdeve retornar erro para categoria inexistente
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mPATCH /products/:id[2m > [22mdeve atualizar produto (ADMIN)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mDELETE /products/:id (soft delete)[2m > [22mdeve fazer soft delete do produto
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/users.test.ts[2m > [22mGET /users[2m > [22mUSER não pode listar todos (403)
+[31m[1mPrismaClientUnknownRequestError[22m: 
+Invalid `prisma.orderItem.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:40:26
+
+  37 // Apaga todos os dados para garantir isolamento
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+→ 40   await prisma.orderItem.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7505[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m ../tests/setup.ts:[2m40:3[22m[39m
+    [90m 38| [39m[34mbeforeEach[39m([35masync[39m () [33m=>[39m {
+    [90m 39| [39m  [90m// ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)[39m
+    [90m 40| [39m  [35mawait[39m prisma[33m.[39morderItem[33m.[39m[34mdeleteMany[39m()
+    [90m   | [39m  [31m^[39m
+    [90m 41| [39m  [35mawait[39m prisma[33m.[39morder[33m.[39m[34mdeleteMany[39m()
+    [90m 42| [39m  [35mawait[39m prisma[33m.[39mproduct[33m.[39m[34mdeleteMany[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/48]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/unit/schemas.test.ts[2m > [22mregisterSchema[2m > [22mdeve rejeitar nome muito curto
+[31m[1mPrismaClientUnknownRequestError[22m: 
+Invalid `prisma.user.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:44:21
+
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+  43 await prisma.category.deleteMany()
+→ 44 await prisma.user.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7505[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m ../tests/setup.ts:[2m44:3[22m[39m
+    [90m 42| [39m  [35mawait[39m prisma[33m.[39mproduct[33m.[39m[34mdeleteMany[39m()
+    [90m 43| [39m  [35mawait[39m prisma[33m.[39mcategory[33m.[39m[34mdeleteMany[39m()
+    [90m 44| [39m  [35mawait[39m prisma[33m.[39muser[33m.[39m[34mdeleteMany[39m()
+    [90m   | [39m  [31m^[39m
+    [90m 45| [39m})
+    [90m 46| [39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/48]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/auth.test.ts[2m > [22mPOST /auth/register[2m > [22mdeve registrar um novo usuário com sucesso
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mPOST /categories[2m > [22mdeve criar categoria (ADMIN)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/users.test.ts[2m > [22mGET /users[2m > [22mADMIN lista todos os usuários
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/users.test.ts[2m > [22mGET /users/:id[2m > [22musuário vê o próprio perfil
+[31m[1mPrismaClientUnknownRequestError[22m: 
+Invalid `prisma.category.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:43:25
+
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+  42 await prisma.product.deleteMany()
+→ 43 await prisma.category.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7505[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m ../tests/setup.ts:[2m43:3[22m[39m
+    [90m 41| [39m  [35mawait[39m prisma[33m.[39morder[33m.[39m[34mdeleteMany[39m()
+    [90m 42| [39m  [35mawait[39m prisma[33m.[39mproduct[33m.[39m[34mdeleteMany[39m()
+    [90m 43| [39m  [35mawait[39m prisma[33m.[39mcategory[33m.[39m[34mdeleteMany[39m()
+    [90m   | [39m  [31m^[39m
+    [90m 44| [39m  [35mawait[39m prisma[33m.[39muser[33m.[39m[34mdeleteMany[39m()
+    [90m 45| [39m})
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/48]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mGET /categories[2m > [22mdeve listar categorias (rota pública)
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/categories.test.ts[2m > [22mGET /categories[2m > [22mdeve paginar resultados
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mGET /products[2m > [22mdeve listar produtos (rota pública)
+[31m[1mPrismaClientUnknownRequestError[22m: 
+Invalid `prisma.order.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:41:22
+
+  38 beforeEach(async () => {
+  39   // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40   await prisma.orderItem.deleteMany()
+→ 41   await prisma.order.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7505[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m ../tests/setup.ts:[2m41:3[22m[39m
+    [90m 39| [39m  [90m// ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)[39m
+    [90m 40| [39m  [35mawait[39m prisma[33m.[39morderItem[33m.[39m[34mdeleteMany[39m()
+    [90m 41| [39m  [35mawait[39m prisma[33m.[39morder[33m.[39m[34mdeleteMany[39m()
+    [90m   | [39m  [31m^[39m
+    [90m 42| [39m  [35mawait[39m prisma[33m.[39mproduct[33m.[39m[34mdeleteMany[39m()
+    [90m 43| [39m  [35mawait[39m prisma[33m.[39mcategory[33m.[39m[34mdeleteMany[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/48]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mPOST /orders[2m > [22mdeve criar pedido e descontar estoque
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/orders.test.ts[2m > [22mPOST /orders[2m > [22mdeve rejeitar pedido com estoque insuficiente
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mGET /products[2m > [22mdeve filtrar por faixa de preço
+[31m[1mError[22m: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/48]⎯[22m[39m
+
+[31m[1m[7m FAIL [27m[22m[39m tests/integration/products.test.ts[2m > [22mGET /products[2m > [22mdeve filtrar por categoria
+[31m[1mPrismaClientUnknownRequestError[22m: 
+Invalid `prisma.product.deleteMany()` invocation in
+c:\Users\yurir\Desktop\loja-api\tests\setup.ts:42:24
+
+  39 // ORDEM IMPORTA: apaga filhos antes dos pais (respeita foreign keys)
+  40 await prisma.orderItem.deleteMany()
+  41 await prisma.order.deleteMany()
+→ 42 await prisma.product.deleteMany(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7505[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m ../tests/setup.ts:[2m42:3[22m[39m
+    [90m 40| [39m  [35mawait[39m prisma[33m.[39morderItem[33m.[39m[34mdeleteMany[39m()
+    [90m 41| [39m  [35mawait[39m prisma[33m.[39morder[33m.[39m[34mdeleteMany[39m()
+    [90m 42| [39m  [35mawait[39m prisma[33m.[39mproduct[33m.[39m[34mdeleteMany[39m()
+    [90m   | [39m  [31m^[39m
+    [90m 43| [39m  [35mawait[39m prisma[33m.[39mcategory[33m.[39m[34mdeleteMany[39m()
+    [90m 44| [39m  [35mawait[39m prisma[33m.[39muser[33m.[39m[34mdeleteMany[39m()
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/48]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[1m[7m Unhandled Errors [27m[22m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[1m[7m Unhandled Rejection [27m[22m⎯⎯⎯⎯⎯[39m
+[31m[1mPrismaClientUnknownRequestError[22m: 
+Invalid `prisma.user.create()` invocation in
+c:\Users\yurir\Desktop\loja-api\loja-api\src\routes\auth.ts:50:34
+
+  47 const hashedPassword = await hashPassword(password)
+  48 
+  49 // 4. CRIAR o usuário no banco
+→ 50 const user = await prisma.user.create(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7505[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m src/routes/auth.ts:[2m50:16[22m[39m
+    [90m 48| [39m
+    [90m 49| [39m  [90m// 4. CRIAR o usuário no banco[39m
+    [90m 50| [39m  [35mconst[39m user [33m=[39m [35mawait[39m prisma[33m.[39muser[33m.[39m[34mcreate[39m({
+    [90m   | [39m               [31m^[39m
+    [90m 51| [39m    data[33m:[39m { name[33m,[39m email[33m,[39m password[33m:[39m hashedPassword }[33m,[39m
+    [90m 52| [39m    [90m// select: define quais campos retornar (omitimos a senha!)[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ clientVersion: '5.22.0', batchRequestIdx: undefined }[39m
+[31mThis error originated in "[1mtests/integration/orders.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mdeve criar pedido e descontar estoque[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+
+[31m⎯⎯⎯⎯[1m[7m Unhandled Rejection [27m[22m⎯⎯⎯⎯⎯[39m
+[31m[1mPrismaClientUnknownRequestError[22m: 
+Invalid `prisma.user.create()` invocation in
+c:\Users\yurir\Desktop\loja-api\loja-api\src\routes\auth.ts:50:34
+
+  47 const hashedPassword = await hashPassword(password)
+  48 
+  49 // 4. CRIAR o usuário no banco
+→ 50 const user = await prisma.user.create(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: ConnectionError(Timed out during query execution.), transient: false })[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7505[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m src/routes/auth.ts:[2m50:16[22m[39m
+    [90m 48| [39m
+    [90m 49| [39m  [90m// 4. CRIAR o usuário no banco[39m
+    [90m 50| [39m  [35mconst[39m user [33m=[39m [35mawait[39m prisma[33m.[39muser[33m.[39m[34mcreate[39m({
+    [90m   | [39m               [31m^[39m
+    [90m 51| [39m    data[33m:[39m { name[33m,[39m email[33m,[39m password[33m:[39m hashedPassword }[33m,[39m
+    [90m 52| [39m    [90m// select: define quais campos retornar (omitimos a senha!)[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ clientVersion: '5.22.0', batchRequestIdx: undefined }[39m
+[31mThis error originated in "[1mtests/integration/products.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mdeve filtrar por faixa de preço[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+
+[31m⎯⎯⎯⎯[1m[7m Unhandled Rejection [27m[22m⎯⎯⎯⎯⎯[39m
+[31m[1mPrismaClientKnownRequestError[22m: 
+Invalid `prisma.product.create()` invocation in
+c:\Users\yurir\Desktop\loja-api\loja-api\src\routes\products.ts:127:42
+
+  124   return
+  125 }
+  126 
+→ 127 const product = await prisma.product.create(
+SQLITE_BUSY: cannot commit transaction - SQL statements in progress[39m
+[90m [2m❯[22m $n.handleRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:7315[22m[39m
+[90m [2m❯[22m $n.handleAndLogRequestError ../node_modules/@prisma/client/runtime/library.js:[2m121:6623[22m[39m
+[90m [2m❯[22m $n.request ../node_modules/@prisma/client/runtime/library.js:[2m121:6307[22m[39m
+[90m [2m❯[22m l ../node_modules/@prisma/client/runtime/library.js:[2m130:9633[22m[39m
+[36m [2m❯[22m src/routes/products.ts:[2m127:21[22m[39m
+    [90m125| [39m    }
+    [90m126| [39m
+    [90m127| [39m    [35mconst[39m product [33m=[39m [35mawait[39m prisma[33m.[39mproduct[33m.[39m[34mcreate[39m({
+    [90m   | [39m                    [31m^[39m
+    [90m128| [39m      data[33m:[39m parsed[33m.[39mdata[33m,[39m
+    [90m129| [39m      include[33m:[39m { category[33m:[39m { select[33m:[39m { id[33m:[39m [35mtrue[39m[33m,[39m name[33m:[39m [35mtrue[39m } } }[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'SQLITE_BUSY', clientVersion: '5.22.0', meta: { modelName: 'Product' }, batchRequestIdx: undefined }[39m
+[31mThis error originated in "[1mtests/integration/orders.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe latest test that might've caused the error is "[1mdeve rejeitar pedido com estoque insuficiente[22m". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+[2m Test Files [22m [1m[31m7 failed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[31m48 failed[39m[22m[2m | [22m[1m[32m26 passed[39m[22m[90m (74)[39m
+[2m     Errors [22m [1m[31m3 errors[39m[22m
+[2m   Start at [22m 21:28:18
+[2m   Duration [22m 21.50s[2m (transform 511ms, setup 1.74s, collect 3.59s, tests 32.37s, environment 2ms, prepare 1.39s)[22m
+
